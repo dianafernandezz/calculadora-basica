@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Básica</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Ajustes personalizados para igualar exactamente la imagen */
+        .calculator-card {
+            max-width: 450px;
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .card-header {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        /* Botones con el texto blanco como en la imagen */
+        .btn-custom {
+            color: white !important;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body class="bg-light d-flex flex-column align-items-center justify-content-center min-vh-100 p-3">
+
+    <div class="text-center mb-4">
+        <h2 class="text-primary fw-normal">Calculadora Básica con HTML, BOOTSTRAP Y JAVASCRIPT</h2>
+        <p class="text-secondary max-w-xl mx-auto">
+            Crea una calculadora básica para realizar las operaciones de Suma, Resta, Multiplicación y División aplicando HTML, Bootstrap y JavaScript.
+        </p>
+    </div>
+
+    <div class="card calculator-card shadow">
+        <div class="card-header bg-primary text-white text-center py-3">
+            Calculadora Básica
+        </div>
+        <div class="card-body p-4">
+            <div class="mb-3">
+                <label for="num1" class="form-label text-secondary small fw-bold">Primer Número</label>
+                <input type="number" id="num1" class="form-control" placeholder="Ej. 5">
+            </div>
+
+            <div class="mb-4">
+                <label for="num2" class="form-label text-secondary small fw-bold">Segundo Número</label>
+                <input type="number" id="num2" class="form-control" placeholder="Ej. 3">
+            </div>
+
+            <div class="d-grid gap-2 mb-4">
+                <button onclick="calcular('sumar')" class="btn btn-success btn-custom py-2">Sumar</button>
+                <button onclick="calcular('restar')" class="btn btn-warning btn-custom py-2">Restar</button>
+                <button onclick="calcular('multiplicar')" class="btn btn-info btn-custom py-2">Multiplicar</button>
+                <button onclick="calcular('dividir')" class="btn btn-danger btn-custom py-2">Dividir</button>
+            </div>
+
+            <div class="mb-2">
+                <label for="resultado" class="form-label text-secondary small fw-bold">Resultado</label>
+                <input type="text" id="resultado" class="form-control bg-white" readonly>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calcular(operacion) {
+            // Obtener los valores de los inputs y convertirlos a números flotantes
+            const n1 = parseFloat(document.getElementById('num1').value);
+            const n2 = parseFloat(document.getElementById('num2').value);
+            const inputResultado = document.getElementById('resultado');
+
+            // Validación básica por si los campos están vacíos
+            if (isNaN(n1) || !num1.value || isNaN(n2) || !num2.value) {
+                inputResultado.value = "Por favor, ingresa ambos números";
+                return;
+            }
+
+            let res = 0;
+
+            // Evaluar qué botón fue presionado
+            switch (operacion) {
+                case 'sumar':
+                    res = n1 + n2;
+                    break;
+                case 'restar':
+                    res = n1 - n2;
+                    break;
+                case 'multiplicar':
+                    res = n1 * n2;
+                    break;
+                case 'dividir':
+                    if (n2 === 0) {
+                        inputResultado.value = "No se puede dividir entre 0";
+                        return;
+                    }
+                    res = n1 / n2;
+                    break;
+            }
+
+            // Mostrar el resultado en el input correspondiente
+            inputResultado.value = res;
+        }
+    </script>
+
+</body>
+</html>
